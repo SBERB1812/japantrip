@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japan Journey</title>
+  <style>
+    :root {
+      --ink: #191919;
+      --muted: #74716c;
+      --paper: #f4f1ea;
+      --card: #fbfaf7;
+      --line: #ded9cf;
+      --red: #bd3a36;
+      --sage: #aab9a2;
+      --gold: #d8a94b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .topbar {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      background: rgba(244, 241, 234, 0.96);
+      border-bottom: 1px solid rgba(25, 25, 25, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .seal {
+      width: 35px;
+      height: 35px;
+      border: 1.5px solid var(--red);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--red);
+      font-family: Georgia, serif;
+      font-size: 16px;
+    }
+
+    nav { display: flex; gap: 28px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    nav a.active { color: var(--ink); }
+
+    .hero {
+      min-height: 390px;
+      margin: 18px 18px 0;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(18, 23, 20, .68) 0%, rgba(18, 23, 20, .22) 58%, rgba(18, 23, 20, .05) 100%),
+        url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85") center 58% / cover;
+      color: white;
+    }
+
+    .hero-copy {
+      position: absolute;
+      left: 7%;
+      bottom: 58px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 13px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7vw, 78px);
+      line-height: .92;
+      margin: 0 0 20px;
+      letter-spacing: -.04em;
+      font-weight: 500;
+    }
+
+    .hero-meta { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+    .hero-meta i { opacity: .75; }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 38px 24px 70px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 31px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .flights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+
+    .flight-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 62px 1fr auto;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .flight-date {
+      border-right: 1px solid var(--line);
+      padding-right: 16px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .flight-date strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 27px;
+      line-height: 1;
+    }
+    .flight-date span { color: var(--muted); font-size: 11px; font-weight: 800; }
+
+    .route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
+    .airport strong { display: block; font-size: 20px; }
+    .airport span { color: var(--muted); font-size: 12px; }
+    .route-line { height: 1px; background: var(--line); position: relative; }
+    .route-line::after {
+      content: "✈";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--card);
+      color: var(--red);
+      padding: 0 5px;
+      font-size: 12px;
+    }
+    .flight-card .times { color: var(--muted); font-size: 12px; text-align: right; }
+
+    .schedule-layout {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .day-list { display: grid; gap: 8px; }
+    .day-btn {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--muted);
+      transition: .2s;
+    }
+    .day-btn strong { display: block; color: inherit; font-size: 14px; }
+    .day-btn span { font-size: 11px; }
+    .day-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: white;
+    }
+
+    .itinerary {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 26px;
+    }
+
+    .event {
+      display: grid;
+      grid-template-columns: 72px 44px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 92px;
+      border-bottom: 1px solid var(--line);
+    }
+    .event:last-child { border-bottom: 0; }
+    .event-time { font-size: 13px; font-weight: 800; }
+    .event-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #ebe7dc;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .event-copy strong { display: block; font-family: Georgia, serif; font-size: 18px; margin-bottom: 4px; }
+    .event-copy span { color: var(--muted); font-size: 13px; }
+    .event-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 9px;
+      color: var(--muted);
+    }
+
+    .hotels {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .hotel {
+      min-height: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      background-position: center;
+      background-size: cover;
+      color: white;
+    }
+    .hotel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(12, 16, 14, .82), transparent 75%);
+    }
+    .hotel:nth-child(1) { background-image: url("https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80"); }
+    .hotel:nth-child(2) { background-image: url("https://images.unsplash.com/photo-1493780474015-ba834fd0ce2f?auto=format&fit=crop&w=800&q=80"); }
+    .hotel:nth-child(3) { background-image: url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"); }
+    .hotel-copy { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 16px; }
+    .hotel-copy span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
+    .hotel-copy strong { display: block; font-family: Georgia, serif; font-size: 20px; margin: 5px 0; }
+    .hotel-copy em { font-size: 12px; font-style: normal; opacity: .85; }
+
+    @media (max-width: 850px) {
+      nav { display: none; }
+      .hero { min-height: 360px; margin: 10px 10px 0; }
+      .hero-copy { left: 28px; bottom: 36px; }
+      .flights { grid-template-columns: 1fr; }
+      .schedule-layout { grid-template-columns: 1fr; }
+      .day-list { grid-template-columns: repeat(4, 1fr); }
+      .hotels { grid-template-columns: 1fr; }
+      .hotel { min-height: 220px; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar { height: 64px; }
+      main { padding: 28px 14px 50px; }
+      .section-heading span { display: none; }
+      .flight-card { grid-template-columns: 52px 1fr; }
+      .flight-card .times { display: none; }
+      .day-list { grid-template-columns: repeat(4, minmax(92px, 1fr)); overflow-x: auto; }
+      .itinerary { padding: 4px 14px; }
+      .event { grid-template-columns: 60px 38px 1fr; gap: 8px; }
+      .event-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="seal">日</div> Japan Journey</div>
+    <nav>
+      <a href="#" class="active">Itinerary</a>
+      <a href="#flights">Flights</a>
+      <a href="#hotels">Hotels</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Spring 2027 · 9 days</div>
+      <h1>Japan,<br>at your pace.</h1>
+      <div class="hero-meta"><span>May 10 — May 18</span><i>•</i><span>Tokyo · Kyoto · Osaka</span></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-heading" id="flights">
+      <h2>Your flights</h2>
+      <span>All times shown in local time</span>
+    </div>
+
+    <section class="flights">
+      <article class="flight-card">
+        <div class="flight-date"><strong>10</strong><span>May · Mon</span></div>
+        <div class="route">
+          <div class="airport"><strong>LAX</strong><span>Los Angeles</span></div>
+          <div class="route-line"></div>
+          <div class="airport"><strong>HND</strong><span>Tokyo</span></div>
+        </div>
+        <div class="times">NH 105<br><strong>12:55 — 16:20</strong></div>
+      </article>
+      <article class="flight-card">
+        <div class="flight-date"><strong>18</strong><span>May · Tue</span></div>
+        <div class="route">
+          <div class="airport"><strong>KIX</strong><span>Osaka</span></div>
+          <div class="route-line"></div>
+          <div class="airport"><strong>LAX</strong><span>Los Angeles</span></div>
+        </div>
+        <div class="times">NH 106<br><strong>17:15 — 11:40</strong></div>
+      </article>
+    </section>
+
+    <div class="section-heading">
+      <h2>Daily schedule</h2>
+      <span>8 activities planned</span>
+    </div>
+
+    <section class="schedule-layout">
+      <div class="day-list" id="dayList">
+        <button class="day-btn active" data-day="0"><strong>Mon 10</strong><span>Arrival</span></button>
+        <button class="day-btn" data-day="1"><strong>Tue 11</strong><span>Tokyo</span></button>
+        <button class="day-btn" data-day="2"><strong>Wed 12</strong><span>Tokyo</span></button>
+        <button class="day-btn" data-day="3"><strong>Thu 13</strong><span>Kyoto</span></button>
+      </div>
+      <div class="itinerary" id="itinerary"></div>
+    </section>
+
+    <div class="section-heading" id="hotels" style="margin-top:38px">
+      <h2>Where you'll stay</h2>
+      <span>3 hotels · 8 nights</span>
+    </div>
+    <section class="hotels">
+      <article class="hotel">
+        <div class="hotel-copy"><span>May 10–13 · 3 nights</span><strong>The Gate Hotel Tokyo</strong><em>Asakusa · Tokyo</em></div>
+      </article>
+      <article class="hotel">
+        <div class="hotel-copy"><span>May 13–16 · 3 nights</span><strong>Good Nature Hotel</strong><em>Shijo Kawaramachi · Kyoto</em></div>
+      </article>
+      <article class="hotel">
+        <div class="hotel-copy"><span>May 16–18 · 2 nights</span><strong>Canal City Hotel</strong><em>Namba · Osaka</em></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const schedules = [
+      [
+        { time:"16:20", icon:"✈", title:"Arrive at Haneda", detail:"Immigration, baggage & airport transfer", tag:"Flight" },
+        { time:"18:30", icon:"⌂", title:"Check in to hotel", detail:"The Gate Hotel, Asakusa", tag:"Hotel" },
+        { time:"20:00", icon:"🍜", title:"Welcome dinner", detail:"Old-town ramen in Asakusa", tag:"Dining" }
+      ],
+      [
+        { time:"08:30", icon:"⛩", title:"Senso-ji Temple", detail:"Early morning visit before the crowds", tag:"Culture" },
+        { time:"11:00", icon:"🥢", title:"Tsukiji Outer Market", detail:"Browse stalls and enjoy a seafood lunch", tag:"Food" },
+        { time:"14:30", icon:"🏙", title:"Shibuya & Harajuku", detail:"Crossing, shops and afternoon coffee", tag:"Explore" },
+        { time:"19:30", icon:"🍢", title:"Izakaya dinner", detail:"Local small plates in Ebisu", tag:"Dining" }
+      ],
+      [
+        { time:"09:00", icon:"🌸", title:"Shinjuku Gyoen", detail:"Garden walk and morning tea", tag:"Nature" },
+        { time:"12:30", icon:"🍣", title:"Omakase lunch", detail:"Counter dining in Ginza", tag:"Dining" },
+        { time:"15:00", icon:"🎨", title:"TeamLab Borderless", detail:"Digital art museum, Odaiba", tag:"Culture" },
+        { time:"20:00", icon:"🌃", title:"Tokyo night lights", detail:"Roppongi Hills observation deck", tag:"Explore" }
+      ],
+      [
+        { time:"07:30", icon:"🚄", title:"Shinkansen to Kyoto", detail:"Nozomi 209 · Tokyo to Kyoto", tag:"Transit" },
+        { time:"10:30", icon:"⌂", title:"Hotel drop-off", detail:"Good Nature Hotel, Kawaramachi", tag:"Hotel" },
+        { time:"13:00", icon:"⛩", title:"Fushimi Inari", detail:"Walk the vermilion torii gates", tag:"Culture" },
+        { time:"18:30", icon:"🍲", title:"Kyoto kaiseki", detail:"Seasonal tasting menu", tag:"Dining" }
+      ]
+    ];
+
+    const itinerary = document.getElementById("itinerary");
+    function render(day) {
+      itinerary.innerHTML = schedules[day].map(item => `
+        <article class="event">
+          <div class="event-time">${item.time}</div>
+          <div class="event-icon">${item.icon}</div>
+          <div class="event-copy"><strong>${item.title}</strong><span>${item.detail}</span></div>
+          <div class="event-tag">${item.tag}</div>
+        </article>
+      `).join("");
+    }
+    render(0);
+
+    document.querySelectorAll(".day-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".day-btn.active").classList.remove("active");
+        button.classList.add("active");
+        render(Number(button.dataset.day));
+      });
+    });
+  </script>
+</body>
+</html>
