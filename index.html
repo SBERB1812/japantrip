@@ -168,6 +168,16 @@
     .route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; }
     .airport strong { display: block; font-size: 20px; }
     .airport span { color: var(--muted); font-size: 12px; }
+    .route.with-stop {
+      grid-template-columns: auto minmax(20px, 1fr) auto minmax(20px, 1fr) auto;
+    }
+    .route.with-stop .route-line::after { content: ""; }
+    .stop {
+      text-align: center;
+      min-width: 74px;
+    }
+    .stop strong { display: block; font-size: 16px; }
+    .stop span { color: var(--muted); font-size: 11px; }
     .route-line { height: 1px; background: var(--line); position: relative; }
     .route-line::after {
       content: "✈";
@@ -226,6 +236,13 @@
     }
     .event:last-child { border-bottom: 0; }
     .event-time { font-size: 13px; font-weight: 800; }
+    .event-time .ampm {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
     .event-icon {
       width: 38px;
       height: 38px;
@@ -269,10 +286,28 @@
       inset: 0;
       background: linear-gradient(0deg, rgba(12, 16, 14, .82), transparent 75%);
     }
-    .hotel:nth-child(1) { background-image: url("https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80"); }
+    .hotel:nth-child(1) {
+      background-image: url("https://media.odynovotours.com/article/87000/sapporo-snow-festival-himeji-snow-castle_84083.jpg");
+      background-position: center 42%;
+    }
+    .hotel:nth-child(1)::after {
+      background: linear-gradient(0deg, rgba(8, 12, 10, .92) 0%, rgba(8, 12, 10, .52) 48%, rgba(8, 12, 10, .08) 100%);
+    }
     .hotel:nth-child(2) { background-image: url("https://images.unsplash.com/photo-1493780474015-ba834fd0ce2f?auto=format&fit=crop&w=800&q=80"); }
     .hotel:nth-child(3) { background-image: url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"); }
     .hotel-copy { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 16px; }
+    .hotel:nth-child(1) .hotel-copy {
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 10px;
+      background: rgba(10, 14, 12, .72);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+      backdrop-filter: blur(5px);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+    }
     .hotel-copy span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
     .hotel-copy strong { display: block; font-family: Georgia, serif; font-size: 20px; margin: 5px 0; }
     .hotel-copy em { font-size: 12px; font-style: normal; opacity: .85; }
@@ -313,9 +348,9 @@
 
   <section class="hero">
     <div class="hero-copy">
-      <div class="eyebrow">Spring 2027 · 9 days</div>
-      <h1>Japan,<br>at your pace.</h1>
-      <div class="hero-meta"><span>May 10 — May 18</span><i>•</i><span>Tokyo · Kyoto · Osaka</span></div>
+      <div class="eyebrow">Spring 2027 · 11 days</div>
+      <h1>Japan</h1>
+      <div class="hero-meta"><span>Feb 4 — Feb 15</span><i>•</i><span>Tokyo · Sapporo · Nagoya</span></div>
     </div>
   </section>
 
@@ -327,36 +362,67 @@
 
     <section class="flights">
       <article class="flight-card">
-        <div class="flight-date"><strong>10</strong><span>May · Mon</span></div>
-        <div class="route">
-          <div class="airport"><strong>LAX</strong><span>Los Angeles</span></div>
+        <div class="flight-date"><strong>03</strong><span>Feb · Wed</span></div>
+        <div class="route with-stop">
+          <div class="airport"><strong>ATL</strong><span>Atlanta</span></div>
+          <div class="route-line"></div>
+          <div class="stop"><strong>YYZ</strong><span>Toronto · 1h 50m</span></div>
           <div class="route-line"></div>
           <div class="airport"><strong>HND</strong><span>Tokyo</span></div>
         </div>
-        <div class="times">NH 105<br><strong>12:55 — 16:20</strong></div>
+        <div class="times">NH 105<br><strong>08:25 AM — 04:40 PM</strong><br><span>08:25 — 16:40</span></div>
       </article>
       <article class="flight-card">
-        <div class="flight-date"><strong>18</strong><span>May · Tue</span></div>
-        <div class="route">
-          <div class="airport"><strong>KIX</strong><span>Osaka</span></div>
+        <div class="flight-date"><strong>15</strong><span>Feb · Mon</span></div>
+        <div class="route with-stop">
+          <div class="airport"><strong>HND</strong><span>Tokyo</span></div>
           <div class="route-line"></div>
-          <div class="airport"><strong>LAX</strong><span>Los Angeles</span></div>
+          <div class="stop"><strong>YYZ</strong><span>Toronto · 1h 55m</span></div>
+          <div class="route-line"></div>
+          <div class="airport"><strong>ATL</strong><span>Atlanta</span></div>
         </div>
-        <div class="times">NH 106<br><strong>17:15 — 11:40</strong></div>
+        <div class="times">NH 106<br><strong>06:50 PM — 09:21 PM</strong><br><span>18:50 — 21:21</span></div>
       </article>
+      <article class="flight-card">
+        <div class="flight-date"><strong>4</strong><span>Feb · Hur</span></div>
+        <div class="route">
+          <div class="airport"><strong>HND</strong><span>Tokyo</span></div>
+          <div class="route-line"></div>
+          <div class="airport"><strong>CTS</strong><span>Sapporo</span></div>
+        </div>
+        <div class="times">NH 106<br><strong>6:50 PM — 8:20 PM</strong><br><span>18:50 — 20:20</span></div>
+      </article>
+      <article class="flight-card">
+        <div class="flight-date"><strong>6</strong><span>Feb · Sat</span></div>
+        <div class="route">
+          <div class="airport"><strong>CTS</strong><span>Sapporo</span></div>
+          <div class="route-line"></div>
+          <div class="airport"><strong>NGO</strong><span>Nagoya</span></div>
+        </div>
+        <div class="times">NH 106<br><strong>08:50 AM — 10:45 AM</strong><br><span>08:50 — 10:45</span></div>
+      </article><br /><br />
+      
     </section>
 
     <div class="section-heading">
       <h2>Daily schedule</h2>
-      <span>8 activities planned</span>
     </div>
 
     <section class="schedule-layout">
       <div class="day-list" id="dayList">
-        <button class="day-btn active" data-day="0"><strong>Mon 10</strong><span>Arrival</span></button>
-        <button class="day-btn" data-day="1"><strong>Tue 11</strong><span>Tokyo</span></button>
-        <button class="day-btn" data-day="2"><strong>Wed 12</strong><span>Tokyo</span></button>
-        <button class="day-btn" data-day="3"><strong>Thu 13</strong><span>Kyoto</span></button>
+        <button class="day-btn active" data-day="0"><strong>Thur 4</strong><span>Arrival</span></button>
+        <button class="day-btn" data-day="1"><strong>Fri 5</strong><span>Sapporo</span></button>
+        <button class="day-btn" data-day="2"><strong>Sat 6</strong><span>Nagoya</span></button>
+        <button class="day-btn" data-day="3"><strong>Sun 7</strong><span>Nagoya</span></button>
+        <button class="day-btn" data-day="3"><strong>Mon 8</strong><span>Nagoya</span></button>
+        <button class="day-btn" data-day="3"><strong>Tues 9</strong><span>Nagoya</span></button>
+        <button class="day-btn" data-day="3"><strong>Wed 10</strong><span>Tokyo</span></button>
+        <button class="day-btn" data-day="3"><strong>Thur 11</strong><span>Tokyo</span></button>
+        <button class="day-btn" data-day="3"><strong>Fri 12</strong><span>Tokyo</span></button>
+        <button class="day-btn" data-day="3"><strong>Sat 13</strong><span>Tokyo</span></button>
+        <button class="day-btn" data-day="3"><strong>Sun 14</strong><span>Tokyo</span></button>
+        <button class="day-btn" data-day="3"><strong>Mon 15</strong><span>Tokyo</span></button>
+        
       </div>
       <div class="itinerary" id="itinerary"></div>
     </section>
@@ -367,13 +433,13 @@
     </div>
     <section class="hotels">
       <article class="hotel">
-        <div class="hotel-copy"><span>May 10–13 · 3 nights</span><strong>The Gate Hotel Tokyo</strong><em>Asakusa · Tokyo</em></div>
+        <div class="hotel-copy"><span>February 4-5 · 2 nights</span><strong>HOTEL</strong><em>Sapporo</em></div>
       </article>
       <article class="hotel">
-        <div class="hotel-copy"><span>May 13–16 · 3 nights</span><strong>Good Nature Hotel</strong><em>Shijo Kawaramachi · Kyoto</em></div>
+        <div class="hotel-copy"><span></span><strong></em></div>
       </article>
       <article class="hotel">
-        <div class="hotel-copy"><span>May 16–18 · 2 nights</span><strong>Canal City Hotel</strong><em>Namba · Osaka</em></div>
+        <div class="hotel-copy"><span></span><strong></strong><em></em></div>
       </article>
     </section>
   </main>
@@ -382,34 +448,22 @@
     const schedules = [
       [
         { time:"16:20", icon:"✈", title:"Arrive at Haneda", detail:"Immigration, baggage & airport transfer", tag:"Flight" },
-        { time:"18:30", icon:"⌂", title:"Check in to hotel", detail:"The Gate Hotel, Asakusa", tag:"Hotel" },
-        { time:"20:00", icon:"🍜", title:"Welcome dinner", detail:"Old-town ramen in Asakusa", tag:"Dining" }
+        { time:"18:50", icon:"✈", title:"Flight to Sapporo", detail:"Haneda Airport to Sapporo", tag:"Flight" },
       ],
-      [
-        { time:"08:30", icon:"⛩", title:"Senso-ji Temple", detail:"Early morning visit before the crowds", tag:"Culture" },
-        { time:"11:00", icon:"🥢", title:"Tsukiji Outer Market", detail:"Browse stalls and enjoy a seafood lunch", tag:"Food" },
-        { time:"14:30", icon:"🏙", title:"Shibuya & Harajuku", detail:"Crossing, shops and afternoon coffee", tag:"Explore" },
-        { time:"19:30", icon:"🍢", title:"Izakaya dinner", detail:"Local small plates in Ebisu", tag:"Dining" }
-      ],
-      [
-        { time:"09:00", icon:"🌸", title:"Shinjuku Gyoen", detail:"Garden walk and morning tea", tag:"Nature" },
-        { time:"12:30", icon:"🍣", title:"Omakase lunch", detail:"Counter dining in Ginza", tag:"Dining" },
-        { time:"15:00", icon:"🎨", title:"TeamLab Borderless", detail:"Digital art museum, Odaiba", tag:"Culture" },
-        { time:"20:00", icon:"🌃", title:"Tokyo night lights", detail:"Roppongi Hills observation deck", tag:"Explore" }
-      ],
-      [
-        { time:"07:30", icon:"🚄", title:"Shinkansen to Kyoto", detail:"Nozomi 209 · Tokyo to Kyoto", tag:"Transit" },
-        { time:"10:30", icon:"⌂", title:"Hotel drop-off", detail:"Good Nature Hotel, Kawaramachi", tag:"Hotel" },
-        { time:"13:00", icon:"⛩", title:"Fushimi Inari", detail:"Walk the vermilion torii gates", tag:"Culture" },
-        { time:"18:30", icon:"🍲", title:"Kyoto kaiseki", detail:"Seasonal tasting menu", tag:"Dining" }
-      ]
     ];
 
     const itinerary = document.getElementById("itinerary");
+    function to12Hour(time24) {
+      const [hours, minutes] = time24.split(":").map(Number);
+      const period = hours >= 12 ? "PM" : "AM";
+      const hours12 = hours % 12 || 12;
+      return `${hours12}:${String(minutes).padStart(2, "0")} ${period}`;
+    }
+
     function render(day) {
       itinerary.innerHTML = schedules[day].map(item => `
         <article class="event">
-          <div class="event-time">${item.time}</div>
+          <div class="event-time">${item.time}<span class="ampm">${to12Hour(item.time)}</span></div>
           <div class="event-icon">${item.icon}</div>
           <div class="event-copy"><strong>${item.title}</strong><span>${item.detail}</span></div>
           <div class="event-tag">${item.tag}</div>
