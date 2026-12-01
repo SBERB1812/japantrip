@@ -70,7 +70,7 @@
     }
     nav a.active { color: var(--ink); }
     .header-actions { display: flex; align-items: center; gap: 8px; }
-    .food-trigger, .merch-trigger {
+    .food-trigger, .merch-trigger, .mel-merch-trigger {
       border: 0;
       border-radius: 999px;
       padding: 11px 16px;
@@ -82,6 +82,7 @@
     }
     .food-trigger { background: var(--red); }
     .merch-trigger { background: var(--ink); }
+    .mel-merch-trigger { background: var(--gold); color: var(--ink); }
     .mobile-label { display: none; }
 
     .food-modal {
@@ -425,7 +426,7 @@
       .topbar { height: 64px; padding: 0 14px; gap: 10px; }
       .brand { gap: 8px; font-size: 16px; }
       .header-actions { gap: 6px; }
-      .food-trigger, .merch-trigger { padding: 9px 10px; font-size: 12px; white-space: nowrap; }
+      .food-trigger, .merch-trigger, .mel-merch-trigger { padding: 9px 10px; font-size: 12px; white-space: nowrap; }
       .desktop-label { display: none; }
       .mobile-label { display: inline; }
       main { padding: 28px 14px 50px; }
@@ -446,6 +447,12 @@
       .event { grid-template-columns: 60px 38px 1fr; gap: 8px; }
       .event-tag { display: none; }
     }
+
+    @media (max-width: 380px) {
+      .topbar { height: auto; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      .header-actions { width: 100%; justify-content: flex-end; }
+      .food-trigger, .merch-trigger, .mel-merch-trigger { padding: 8px 10px; }
+    }
   </style>
 </head>
 <body>
@@ -459,6 +466,7 @@
     <div class="header-actions">
       <button class="food-trigger" id="openFoodModal" type="button"><span class="desktop-label">Food to try</span><span class="mobile-label">Food</span></button>
       <button class="merch-trigger" id="openMerchModal" type="button"><span class="desktop-label">Merch list</span><span class="mobile-label">Merch</span></button>
+      <button class="mel-merch-trigger" id="openMelMerchModal" type="button">Mel Merch</button>
     </div>
   </header>
 
@@ -500,15 +508,49 @@
       </div>
       <p class="food-progress" id="merchProgress" aria-live="polite"></p>
       <div class="food-list">
-        <label class="food-item"><input type="checkbox" data-checklist-item="omamori"><span>Omamori charm</span></label>
-        <label class="food-item"><input type="checkbox" data-checklist-item="tenugui"><span>Tenugui cloth</span></label>
-        <label class="food-item"><input type="checkbox" data-checklist-item="stationery"><span>Japanese stationery</span></label>
-        <label class="food-item"><input type="checkbox" data-checklist-item="gachapon"><span>Gachapon capsule toy</span></label>
-        <label class="food-item"><input type="checkbox" data-checklist-item="regional-snacks"><span>Regional snack or KitKat</span></label>
-        <label class="food-item"><input type="checkbox" data-checklist-item="ceramics"><span>Local ceramics</span></label>
-        <label class="food-item"><input type="checkbox" data-checklist-item="festival-souvenir"><span>Sapporo Snow Festival souvenir</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="omamori"><span>Kyoko Regular Outfit Acrylic Stand (¥1760)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="tenugui"><span>Kyoko Guru Groove 01 Acrylic Stand (¥1760)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="stationery"><span>Kyoko Guru Groove 02 Acrylic Stand (¥1760)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="gachapon"><span>FBKINGDOM 2-Way Oshi Bag (¥7700)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="regional-snacks"><span>AyaFubuMi Yunomi cup (¥2200)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="ceramics"><span>Sukonbu Plushie (¥3300)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="festival-souvenir"><span>Fubzilla Plushie (¥4950)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="mio-hoodie-plushie"><span>Mio Hoodie Outfit Plushie (¥3080)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="mio-hoodie"><span>Mio Hoodie (¥14300)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="mio-fam"><span>Mio-Fam (Cat/Wolf) (¥4400)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="korone-mikkorone-shirt"><span>Korone Mikkorone Shirt (¥4400)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="korone-rap-dog-cap"><span>Korone RAP DOG Cap (¥3850)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="korone-puppet-plushie"><span>Korone Puppet Plushie (¥8800)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="korone-hairball"><span>Korone Hairball Plushie with clip (¥3300)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="korone-poster"><span>Korone is coming poster (¥1100)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="korone-christmas-hairball"><span>Korone tree-kun hairball (¥4400)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="korone-hairball-plushie"><span>Korone hairball plushie (¥4400)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="suisei-okaburi"><span>Okaburi Suisei Hoodie (¥9900)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="suisei-2way-bag"><span>Suisei 2WAY Bag (¥7700)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="hoshimatic"><span>Hoshimatic Outfit Matching Clothes (¥11000)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="suisei-comet-hat"><span>Suisei Comet Hat (¥3000)</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="marine-bear"><span>Sleepy Houshou Bearine Plushie (¥8250)</span></label>
       </div>
       <p class="food-storage-status" id="merchStorageStatus" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog class="food-modal" id="melMerchModal" aria-labelledby="melMerchModalTitle" aria-describedby="melMerchModalIntro">
+    <div class="food-modal-content">
+      <div class="food-modal-header">
+        <div>
+          <h2 id="melMerchModalTitle">Mel Merch</h2>
+          <div class="food-modal-intro" id="melMerchModalIntro">Mel's personal souvenir checklist.</div>
+        </div>
+        <form method="dialog">
+          <button class="food-close" type="submit" aria-label="Close Mel Merch checklist">×</button>
+        </form>
+      </div>
+      <p class="food-progress" id="melMerchProgress" aria-live="polite"></p>
+      <div class="food-list">
+        <label class="food-item"><input type="checkbox" data-checklist-item="mikofanbag"><span>Miko Fan Bag (¥4400)</span></label>
+      </div>
+      <p class="food-storage-status" id="melMerchStorageStatus" aria-live="polite"></p>
     </div>
   </dialog>
 
@@ -702,6 +744,14 @@
       progressId: "merchProgress",
       statusId: "merchStorageStatus",
       storagePrefix: "japan-journey-merch:",
+      completionWord: "collected"
+    });
+    setupChecklist({
+      modalId: "melMerchModal",
+      openButtonId: "openMelMerchModal",
+      progressId: "melMerchProgress",
+      statusId: "melMerchStorageStatus",
+      storagePrefix: "japan-journey-mel-merch:",
       completionWord: "collected"
     });
   </script>
