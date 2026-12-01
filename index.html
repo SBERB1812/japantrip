@@ -69,6 +69,86 @@
       text-transform: uppercase;
     }
     nav a.active { color: var(--ink); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .food-trigger, .merch-trigger {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 16px;
+      color: white;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .food-trigger { background: var(--red); }
+    .merch-trigger { background: var(--ink); }
+    .mobile-label { display: none; }
+
+    .food-modal {
+      width: calc(100% - 32px);
+      max-width: 500px;
+      max-height: calc(100% - 32px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+    }
+    .food-modal::backdrop { background: rgba(18, 23, 20, .58); }
+    .food-modal-content { padding: 24px; }
+    .food-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .food-modal h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 28px;
+    }
+    .food-modal-intro, .food-progress, .food-storage-status {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .food-progress { margin: 16px 0 8px; font-weight: 700; }
+    .food-storage-status { min-height: 1.5em; margin: 10px 0 0; }
+    .food-close {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .food-list { display: grid; gap: 8px; }
+    .food-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 52px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .food-item input {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--red);
+      flex: 0 0 auto;
+    }
+    .food-item:has(input:checked) { background: #f0eee7; }
+    .food-modal button:focus-visible, .food-item input:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
 
     .hero {
       min-height: 390px;
@@ -342,7 +422,12 @@
     }
 
     @media (max-width: 520px) {
-      .topbar { height: 64px; }
+      .topbar { height: 64px; padding: 0 14px; gap: 10px; }
+      .brand { gap: 8px; font-size: 16px; }
+      .header-actions { gap: 6px; }
+      .food-trigger, .merch-trigger { padding: 9px 10px; font-size: 12px; white-space: nowrap; }
+      .desktop-label { display: none; }
+      .mobile-label { display: inline; }
       main { padding: 28px 14px 50px; }
       .section-heading span { display: none; }
       .flight-card {
@@ -371,7 +456,61 @@
       <a href="#flights">Flights</a>
       <a href="#hotels">Hotels</a>
     </nav>
+    <div class="header-actions">
+      <button class="food-trigger" id="openFoodModal" type="button"><span class="desktop-label">Food to try</span><span class="mobile-label">Food</span></button>
+      <button class="merch-trigger" id="openMerchModal" type="button"><span class="desktop-label">Merch list</span><span class="mobile-label">Merch</span></button>
+    </div>
   </header>
+
+  <dialog class="food-modal" id="foodModal" aria-labelledby="foodModalTitle" aria-describedby="foodModalIntro">
+    <div class="food-modal-content">
+      <div class="food-modal-header">
+        <div>
+          <h2 id="foodModalTitle">Foods to try</h2>
+          <div class="food-modal-intro" id="foodModalIntro">Keep track of the Japanese favorites you taste along the way.</div>
+        </div>
+        <form method="dialog">
+          <button class="food-close" type="submit" aria-label="Close food checklist">×</button>
+        </form>
+      </div>
+      <p class="food-progress" id="foodProgress" aria-live="polite"></p>
+      <div class="food-list">
+        <label class="food-item"><input type="checkbox" data-checklist-item="currybread"><span>Curry Bread</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="ramen"><span>Ramen</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="eggsandwich"><span>Egg Sandwich</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="famichiki"><span>Famichiki</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="coolish"><span>Coolish</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="porkbun"><span>Pork Bun</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="hotpot"><span>Hot Pot</span></label>
+      </div>
+      <p class="food-storage-status" id="foodStorageStatus" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog class="food-modal" id="merchModal" aria-labelledby="merchModalTitle" aria-describedby="merchModalIntro">
+    <div class="food-modal-content">
+      <div class="food-modal-header">
+        <div>
+          <h2 id="merchModalTitle">Merch to find</h2>
+          <div class="food-modal-intro" id="merchModalIntro">Keep track of souvenirs and small treasures to bring home.</div>
+        </div>
+        <form method="dialog">
+          <button class="food-close" type="submit" aria-label="Close merch checklist">×</button>
+        </form>
+      </div>
+      <p class="food-progress" id="merchProgress" aria-live="polite"></p>
+      <div class="food-list">
+        <label class="food-item"><input type="checkbox" data-checklist-item="omamori"><span>Omamori charm</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="tenugui"><span>Tenugui cloth</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="stationery"><span>Japanese stationery</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="gachapon"><span>Gachapon capsule toy</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="regional-snacks"><span>Regional snack or KitKat</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="ceramics"><span>Local ceramics</span></label>
+        <label class="food-item"><input type="checkbox" data-checklist-item="festival-souvenir"><span>Sapporo Snow Festival souvenir</span></label>
+      </div>
+      <p class="food-storage-status" id="merchStorageStatus" aria-live="polite"></p>
+    </div>
+  </dialog>
 
   <section class="hero">
     <div class="hero-copy">
@@ -506,6 +645,64 @@
         button.classList.add("active");
         render(Number(button.dataset.day));
       });
+    });
+
+    function setupChecklist({ modalId, openButtonId, progressId, statusId, storagePrefix, completionWord }) {
+      const modal = document.getElementById(modalId);
+      const progress = document.getElementById(progressId);
+      const storageStatus = document.getElementById(statusId);
+      const checkboxes = [...modal.querySelectorAll("[data-checklist-item]")];
+
+      function updateProgress() {
+        const completed = checkboxes.filter(checkbox => checkbox.checked).length;
+        progress.textContent = `${completed} of ${checkboxes.length} ${completionWord}`;
+      }
+
+      checkboxes.forEach(checkbox => {
+        const key = `${storagePrefix}${checkbox.dataset.checklistItem}`;
+        try {
+          checkbox.checked = localStorage.getItem(key) === "true";
+        } catch (error) {
+          storageStatus.textContent = "Your browser couldn't load the saved checklist.";
+          console.error(`Could not load the ${completionWord} checklist from local storage.`, error);
+        }
+
+        checkbox.addEventListener("change", () => {
+          try {
+            localStorage.setItem(key, String(checkbox.checked));
+            storageStatus.textContent = "";
+          } catch (error) {
+            storageStatus.textContent = "Your browser couldn't save this change.";
+            console.error(`Could not save the ${completionWord} checklist to local storage.`, error);
+          }
+          updateProgress();
+        });
+      });
+
+      updateProgress();
+      document.getElementById(openButtonId).addEventListener("click", () => modal.showModal());
+      modal.addEventListener("click", event => {
+        if (event.target === modal) {
+          modal.close();
+        }
+      });
+    }
+
+    setupChecklist({
+      modalId: "foodModal",
+      openButtonId: "openFoodModal",
+      progressId: "foodProgress",
+      statusId: "foodStorageStatus",
+      storagePrefix: "japan-journey-food:",
+      completionWord: "tried"
+    });
+    setupChecklist({
+      modalId: "merchModal",
+      openButtonId: "openMerchModal",
+      progressId: "merchProgress",
+      statusId: "merchStorageStatus",
+      storagePrefix: "japan-journey-merch:",
+      completionWord: "collected"
     });
   </script>
 </body>
